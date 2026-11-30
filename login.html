@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preview the sign-in experience without providing real credentials.">
+  <title>Login demo | The Continental Hotel</title>
+  <link rel="icon" href="assets/images/continental-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/account.css">
+  <script type="module" src="assets/js/login.js"></script>
+  
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+  <a class="brand" href="index.html"><img src="assets/images/continental-logo.jpg" alt="" width="64" height="64"><span>The Continental Hotel</span></a>
+  <nav aria-label="Main navigation"><ul class="nav-list">
+    <li><a href="index.html">Home</a></li><li><a href="index.html#rooms">Rooms</a></li>
+    <li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li>
+    <li><a href="login.html">Account demo</a></li><li><a class="button" href="index.html#form">Book a stay</a></li>
+  </ul></nav>
+</div></header>
+  <main id="main" tabindex="-1">
+    <section class="account-background section"><div class="container narrow"><div class="panel"><h1>Login demo</h1><p>Preview the sign-in experience without providing real credentials.</p><form id="demo-login-form" method="post" autocomplete="off">
+          <p class="notice">Use only the public sample values below. Do not enter your own password or payment information.</p>
+          <p>Demo username: <strong>guest</strong> · Demo password: <strong>Continental123</strong></p>
+          <label for="demo-user">Demo username</label><input id="demo-user" type="text" autocomplete="off" required maxlength="30" placeholder="guest">
+          <label for="demo-password">Demo password</label><input id="demo-password" type="password" autocomplete="off" required maxlength="40" placeholder="Continental123">
+          <p id="login-error" role="alert"></p><button id="demo-login" class="button" type="submit" disabled>Sign in as demo guest</button>
+          </form><noscript><p>Enable JavaScript to try the demo sign-in.</p></noscript><p><a href="register.html">View registration demo</a></p></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+  <p>© The Continental Hotel · Student portfolio concept</p>
+  <nav aria-label="Footer navigation"><ul class="nav-list"><li><a href="index.html#about">About</a></li><li><a href="index.html#rooms">Rooms</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li></ul></nav>
+  <p>Fictional hotel. No real reservations or payments are accepted.</p>
+</div></footer>
+</body>
+</html>

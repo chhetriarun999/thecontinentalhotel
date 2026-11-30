@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review a simulated stay, room price and coupon discount.">
+  <title>Booking estimate | The Continental Hotel</title>
+  <link rel="icon" href="assets/images/continental-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/booking.css">
+  <script type="module" src="assets/js/checkout.js"></script>
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+  <a class="brand" href="index.html"><img src="assets/images/continental-logo.jpg" alt="" width="64" height="64"><span>The Continental Hotel</span></a>
+  <nav aria-label="Main navigation"><ul class="nav-list">
+    <li><a href="index.html">Home</a></li><li><a href="index.html#rooms">Rooms</a></li>
+    <li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li>
+    <li><a href="login.html">Account demo</a></li><li><a class="button" href="index.html#form">Book a stay</a></li>
+  </ul></nav>
+</div></header>
+  <main id="main" tabindex="-1">
+    <section class="container section"><h1>Review your stay</h1>
+      <p class="notice">Portfolio demo only. Use the provided fictional sign-in and payment details. Never enter real credentials or card information.</p>
+      <p id="booking-error" role="alert" hidden></p><p><a href="index.html#form">Return to booking form</a></p>
+      <noscript><p>JavaScript is required for the booking calculator.</p></noscript>
+      <div id="booking-details" class="checkout-grid" hidden>
+        <section class="panel"><h2>Your room</h2><img id="room-image" class="room-photo" alt=""><h3 id="room-type"></h3><dl class="summary"><div><dt>Check-in</dt><dd id="check-in-date"></dd></div>
+<div><dt>Check-out</dt><dd id="check-out-date"></dd></div>
+<div><dt>Guests</dt><dd id="guests"></dd></div>
+<div><dt>Special requests</dt><dd id="special-requests"></dd></div></dl></section>
+        <section class="panel"><h2>Price details (CAD)</h2><dl class="summary"><div><dt>Nightly rate</dt><dd id="room-price"></dd></div>
+<div><dt>Nights</dt><dd id="total-nights"></dd></div>
+<div><dt>Room subtotal</dt><dd id="subtotal"></dd></div>
+<div><dt>Coupon discount</dt><dd id="discount"></dd></div>
+<div><dt>Demo local tax (fixed)</dt><dd id="local-tax"></dd></div>
+<div class=total><dt>Total estimate</dt><dd id="total-price"></dd></div>
+<div><dt>Simulated pay now</dt><dd id="pay-now"></dd></div>
+<div><dt>Simulated pay at property</dt><dd id="pay-at-property"></dd></div></dl>
+          <form id="coupon-form"><label for="coupon-code">Coupon code</label><div class="coupon-row"><input id="coupon-code" type="text" maxlength="30" autocomplete="off" placeholder="SAVE10"><button class="button" type="submit">Apply</button></div><p id="coupon-message" role="status" aria-live="polite"></p></form>
+        </section>
+        <section class="panel demo-checkout"><h2>Guest sign-in &amp; payment demo</h2>
+          <form id="demo-checkout-form" method="post" autocomplete="off">
+          <p class="notice">Use only the public sample values below. Do not enter your own password or payment information.</p>
+          <p>Demo username: <strong>guest</strong> · Demo password: <strong>Continental123</strong></p>
+          <label for="demo-user">Demo username</label><input id="demo-user" type="text" autocomplete="off" required maxlength="30" placeholder="guest">
+          <label for="demo-password">Demo password</label><input id="demo-password" type="password" autocomplete="off" required maxlength="40" placeholder="Continental123">
+          <fieldset><legend>Simulated payment details</legend>
+            <p class="muted">Use these intentionally invalid sample details: Demo Guest, 0000 0000 0000 0000, 12/30, 000. No payment is processed.</p>
+            <label for="demo-cardholder">Sample cardholder</label><input id="demo-cardholder" type="text" autocomplete="off" required maxlength="30" placeholder="Demo Guest">
+            <label for="demo-card">Sample card number</label><input id="demo-card" type="text" inputmode="numeric" autocomplete="off" required maxlength="19" placeholder="0000 0000 0000 0000">
+            <div class="form-grid"><div><label for="demo-expiry">Sample expiry</label><input id="demo-expiry" type="text" autocomplete="off" required maxlength="5" placeholder="12/30"></div><div><label for="demo-cvv">Sample security code</label><input id="demo-cvv" type="text" inputmode="numeric" autocomplete="off" required maxlength="3" placeholder="000"></div></div>
+          </fieldset>
+          <p id="demo-error" role="alert"></p>
+          <button id="complete-booking" class="button" type="submit" disabled>Complete demo booking</button>
+          <p class="muted">No charge or real reservation will be made. Inputs are checked locally and never saved or transmitted.</p>
+          </form>
+        </section>
+      </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+  <p>© The Continental Hotel · Student portfolio concept</p>
+  <nav aria-label="Footer navigation"><ul class="nav-list"><li><a href="index.html#about">About</a></li><li><a href="index.html#rooms">Rooms</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li></ul></nav>
+  <p>Fictional hotel. No real reservations or payments are accepted.</p>
+</div></footer>
+</body>
+</html>

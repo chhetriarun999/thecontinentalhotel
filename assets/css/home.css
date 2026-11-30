@@ -1,0 +1,31 @@
+/* Homepage layout: compact sections, equal cards and responsive media. */
+.hero { background: linear-gradient(90deg, rgb(0 0 0 / 72%), rgb(0 0 0 / 45%)), url('../images/city-view.jpg') center / cover; color: white; display: grid; align-items: center; min-height: clamp(300px,42vw,500px); }
+.hero-copy { padding-block: 2.5rem; }
+.hero h1 { font-family: Impact, 'Arial Narrow Bold', Arial, sans-serif; font-weight: 500; font-size: clamp(2.5rem,8vw,6rem); }
+.hero p { font-size: 1.15rem; }
+#main > .section { padding-block: clamp(1rem,2vw,1.65rem); }
+#about p:last-child, #offers p:last-child { margin-bottom: 0; }
+.booking-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); gap: 1rem; align-items: stretch; }
+.booking-layout > .panel { padding: clamp(1rem,2vw,1.5rem); }
+#form, .feature { display: flex; flex-direction: column; min-width: 0; }
+#form input:not([type=radio]), #form textarea { margin-bottom: .5rem; padding: .55rem; }
+#form fieldset { margin: .5rem 0 .75rem; }
+#form .button { width: 100%; margin-top: auto; }
+#form #booking-error:empty { display: none; }
+.feature .text-link { margin-top: auto; }
+.hotel-tour { display: block; width: 100%; aspect-ratio: 16/9; height: auto; object-fit: contain; background: #171717; border-radius: 8px; margin-bottom: .5rem; }
+.video-credit { font-size: .85rem; }
+#rooms .card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#services .card-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+#rooms .card-grid, #services .card-grid { grid-auto-rows: 1fr; align-items: stretch; gap: 1rem; }
+#rooms .card, #services .card { height: 100%; }
+#rooms .card img, #services .card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; flex-shrink: 0; }
+#rooms .card-body, #services .card-body { padding: .9rem 1rem; }
+#rooms .card-body > p:not(.price) { margin-bottom: .75rem; }
+#rooms .card-body .price { margin-top: auto; margin-bottom: .35rem; }
+#rooms .card-body .text-link { margin-top: 0; }
+#services .card-body p { margin-bottom: 0; }
+@media (max-width: 1000px) { #services .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 800px) { .booking-layout { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 680px) { #rooms .card-grid { grid-template-columns: minmax(0,1fr); grid-auto-rows: auto; } }
+@media (max-width: 520px) { #services .card-grid { grid-template-columns: minmax(0,1fr); grid-auto-rows: auto; } }

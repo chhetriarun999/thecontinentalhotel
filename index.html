@@ -1,61 +1,78 @@
-<!-------------------------------------------------------------------------------------
-Hotel-login-page.html
-Arun Chhetri (T00722321)
-hotel website login page   
-
-This is the login and regester page of The Continental Hotel. It ask user information to create
-user account to give access to the hotel for using its services. 
---------------------------------------------------------------------------------------->
-<!DOCTYPE html> 
+<!doctype html>
 <html lang="en">
-    <head>
-        <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-56JKCGCD3G"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-56JKCGCD3G');
-</script>
-        <meta charset="UTF-8">
-        <meta name="description" content="This is Assignment 1"> 
-        <meta name="keywords" content="HTML, CSS ">
-        <meta name="author" content="Arun Chhetri">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
-        <title>
-           Sign-up The Continental Hotel
-        </title>    
-        
-    <link rel="icon" href="Images/Contential-logo.jpg" type="image/png">
-    <link rel="stylesheet" href="Hotel-login-page.css">
-    <link rel="stylesheet" href="index.css">
-    </head>
-    <body>
-
-<h1>The Continental Hotel</h1>
-    <div class="glass-container">
-        <div class="login-box">
-            <h2> Login</h2> 
-            <form action="Hotel-main-page.html" method="GET" onsubmit="return showAlert()"> 
-
-                <input type="text" id="username" name="username" required placeholder="Username">
-                
-                <input type="password" id="password" name="password" required placeholder="Password"> 
-                
-                <div class="options">
-                    <input type="checkbox" id="remember" name="remember">
-                    <label for="remember"> Remember me</label>
-                    <a href="#"> Forgot Password?</a>
-                </div>
-                
-                <button type="submit"> Signup </button>
-
-                <p> Don't have an account? <a href="hotel-register-page.html" id="register"> Register </a></p> 
-            </form>
-        </div> 
-    </div>
-
-    
-    </body>
-    </html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional luxury hotel portfolio with rooms, hospitality services and a booking demo.">
+  <title>Home | The Continental Hotel</title>
+  <link rel="icon" href="assets/images/continental-logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <script type="module" src="assets/js/home.js"></script>
+  <!-- Existing Google Analytics tag, marketing pages only. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-56JKCGCD3G"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config','G-56JKCGCD3G',{page_location:location.origin+location.pathname});
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner">
+  <a class="brand" href="index.html"><img src="assets/images/continental-logo.jpg" alt="" width="64" height="64"><span>The Continental Hotel</span></a>
+  <nav aria-label="Main navigation"><ul class="nav-list">
+    <li><a href="index.html">Home</a></li><li><a href="index.html#rooms">Rooms</a></li>
+    <li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li>
+    <li><a href="login.html">Account demo</a></li><li><a class="button" href="index.html#form">Book a stay</a></li>
+  </ul></nav>
+</div></header>
+  <main id="main" tabindex="-1">
+    <section class="hero"><div class="container hero-copy">
+      <p class="eyebrow">Kamloops, British Columbia</p><h1>The Continental Hotel</h1>
+      <p>A global icon of Canadian hospitality</p><a class="button" href="#form">Book a stay</a>
+    </div></section>
+    <section id="about" class="container section intro"><h2>Timeless elegance, contemporary comfort</h2>
+      <p>Step into a world of refined hospitality, inspired by Nepalese heritage and the beauty of British Columbia.</p>
+      <p class="muted">An educational hotel website concept, inspired by John Wick.</p></section>
+    <section class="container section booking-layout" aria-label="Plan your stay">
+      <form id="form" class="panel" action="booking.html" method="get">
+        <h2>Book a stay</h2><p class="muted">Demo only. Do not enter personal information.</p>
+        <label for="date">Check-in date</label><input type="date" id="date" name="date" required>
+        <div class="form-grid">
+          <div><label for="nights">Nights</label><input type="number" id="nights" name="nights" min="1" max="10" value="1" required></div>
+          <div><label for="adults">Adults</label><input type="number" id="adults" name="adults" min="1" max="10" value="1" required></div>
+          <div><label for="children">Children</label><input type="number" id="children" name="children" min="0" max="10" value="0" required></div>
+        </div>
+        <fieldset><legend>Room type</legend><label class="radio"><input type="radio" name="roomtype" value="King" checked required> King Room</label>
+<label class="radio"><input type="radio" name="roomtype" value="Queen"  required> Queen Room</label>
+<label class="radio"><input type="radio" name="roomtype" value="PSuit"  required> Presidential Suite</label></fieldset>
+        <label for="requests">Special requests (optional)</label><textarea id="requests" maxlength="200" rows="3" placeholder="Example: extra pillows. No personal details."></textarea>
+        <p id="booking-error" role="alert"></p><button class="button" type="submit">View booking estimate</button>
+      </form>
+      <div class="feature panel"><h2>Book a stay with us</h2><video id="hotel-tour" class="hotel-tour" controls muted loop playsinline preload="none" poster="assets/images/presidential-suite-living-room.avif" aria-label="Presidential suite tour">
+          <source src="assets/videos/presidential-suite-tour.mp4" type="video/mp4">
+          Your browser does not support video playback.
+        </video><p class="muted video-credit">Reference tour: Atlantis, The Palm (not footage of this fictional hotel).</p><p>Welcome to a sanctuary that blends heritage with serene contemporary comforts for the mind, body and soul.</p><a class="text-link" href="presidential-suite.html">Discover the presidential suite</a></div>
+    </section>
+    <section id="rooms" class="container section"><h2>Rooms &amp; suites</h2><div class="card-grid"><article class="card"><a class="card-image" href="king-room.html"><img src="assets/images/king-room.jpg" alt="King Room" loading="lazy"></a><div class="card-body"><h3>King Room</h3><p>A luxurious king room with a king-sized bed, stylish seating, a large TV, high-speed Wi-Fi and a minibar. Enjoy a private bathroom and premium toiletries.</p><p class="price">CA $170.54 / night</p><a class="text-link" href="king-room.html">Explore King Room</a></div></article>
+<article class="card"><a class="card-image" href="queen-room.html"><img src="assets/images/queen-room.jpg" alt="Queen Room" loading="lazy"></a><div class="card-body"><h3>Queen Room</h3><p>Two plush queen-sized beds, a cozy seating area, a flat-screen TV and high-speed Wi-Fi. The bathroom includes a walk-in shower and premium toiletries.</p><p class="price">CA $200.99 / night</p><a class="text-link" href="queen-room.html">Explore Queen Room</a></div></article>
+<article class="card"><a class="card-image" href="presidential-suite.html"><img src="assets/images/presidential-suite-living-room.avif" alt="Presidential Suite" loading="lazy"></a><div class="card-body"><h3>Presidential Suite</h3><p>Our duplex penthouse experience combines innovative design with commanding views, a luxurious king bed, a cozy seating area and premium amenities.</p><p class="price">CA $250.75 / night</p><a class="text-link" href="presidential-suite.html">Explore Presidential Suite</a></div></article></div></section>
+    <section id="services" class="container section"><h2>Hotel services</h2><div class="card-grid"><article class="card"><img src="assets/images/swimming-pool.jpg" alt="Infinity Pool" loading="lazy"><div class="card-body"><h3>Infinity Pool</h3><p>Relax with horizon views, lounge seating and poolside refreshments.</p></div></article>
+<article class="card"><img src="assets/images/spa.webp" alt="Spa &amp; Wellness" loading="lazy"><div class="card-body"><h3>Spa &amp; Wellness</h3><p>Rejuvenating treatments, massages and serene relaxation areas.</p></div></article>
+<article class="card"><img src="assets/images/butler.jpg" alt="24/7 Butler Service" loading="lazy"><div class="card-body"><h3>24/7 Butler Service</h3><p>Personalized assistance, from unpacking to dining arrangements.</p></div></article>
+<article class="card"><img src="assets/images/dining.jpg" alt="Dining" loading="lazy"><div class="card-body"><h3>Dining</h3><p>Discover culinary artistry and sophisticated ambience.</p></div></article>
+<article class="card"><img src="assets/images/kids-club.jpg" alt="Kids’ Club &amp; Family Activities" loading="lazy"><div class="card-body"><h3>Kids’ Club &amp; Family Activities</h3><p>Enjoy family-friendly spaces and activities for younger guests.</p></div></article>
+<article class="card"><img src="assets/images/coffee-bar.jpg" alt="Café &amp; Coffee Bar" loading="lazy"><div class="card-body"><h3>Café &amp; Coffee Bar</h3><p>Enjoy freshly brewed coffee, specialty drinks and a quiet break.</p></div></article>
+<article class="card"><img src="assets/images/guest-lounge.jpg" alt="Guest Lounge" loading="lazy"><div class="card-body"><h3>Guest Lounge</h3><p>Unwind in a welcoming lounge with comfortable seating and space to relax.</p></div></article>
+<article class="card"><img src="assets/images/private-transportation.jpg" alt="Private Transportation" loading="lazy"><div class="card-body"><h3>Private Transportation</h3><p>Arrange comfortable transfers and explore the local area with ease.</p></div></article></div></section>
+    <section id="offers" class="container section"><div class="panel intro"><h2>Make your stay special</h2><p>Try coupon <strong>SAVE10</strong> for 10% off the room subtotal in the booking demo.</p><a class="button" href="#form">Try the booking demo</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+  <p>© The Continental Hotel · Student portfolio concept</p>
+  <nav aria-label="Footer navigation"><ul class="nav-list"><li><a href="index.html#about">About</a></li><li><a href="index.html#rooms">Rooms</a></li><li><a href="index.html#services">Services</a></li><li><a href="index.html#offers">Offers</a></li></ul></nav>
+  <p>Fictional hotel. No real reservations or payments are accepted.</p>
+</div></footer>
+</body>
+</html>

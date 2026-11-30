@@ -1,0 +1,68 @@
+/* Shared design tokens, base styles and components. */
+:root {
+  color-scheme: light;
+  --ink: #20232b; --muted: #515966; --surface: #fff; --background: #f1f1f1;
+  --accent: #3433bd; --accent-hover: #24228d; --line: #d6d8df;
+  --radius: 12px; --shadow: 0 5px 18px rgb(0 0 0 / 9%);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; color: var(--ink); background: var(--background); font: 1rem/1.6 Arial, sans-serif; overflow-wrap: break-word; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .8rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent-hover); }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #ad5100; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.container { width: min(100% - 2rem, 1240px); margin-inline: auto; }
+.section { padding-block: clamp(1.5rem, 4vw, 3rem); }
+.narrow { max-width: 640px; }
+.intro { text-align: center; }
+.muted { color: var(--muted); }
+.eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 700; }
+.skip-link { position: absolute; z-index: 10; top: -100px; left: 1rem; background: white; padding: .7rem; }
+.skip-link:focus { top: 1rem; }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner, .brand, .nav-list { display: flex; align-items: center; gap: 1rem; }
+.header-inner { justify-content: space-between; flex-wrap: wrap; padding-block: .75rem; }
+.brand { color: var(--ink); text-decoration: none; font-weight: 700; }
+.brand img { width: 64px; height: 64px; object-fit: contain; flex: 0 0 64px; }
+.nav-list { flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: .5rem 1rem; }
+.nav-list a { text-decoration: none; display: inline-block; padding-block: .4rem; }
+.nav-list a:hover { text-decoration: underline; }
+.button { display: inline-block; border: 1px solid var(--accent); border-radius: 999px; padding: .7rem 1.25rem; background: var(--accent); color: white; font: inherit; font-weight: 700; text-align: center; cursor: pointer; text-decoration: none; min-height: 44px; max-width: 100%; }
+.button:hover { background: var(--accent-hover); text-decoration: none; }
+.nav-list .button { padding: .65rem 1rem; }
+.panel, .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+.panel { padding: clamp(1rem, 3vw, 1.75rem); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.card { overflow: hidden; margin: 0; display: flex; flex-direction: column; }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+.card-body .text-link { margin-top: auto; }
+.text-link { font-weight: 700; }
+.price { font-weight: 700; color: var(--accent-hover); }
+fieldset { border: 1px solid var(--line); border-radius: 8px; padding: .75rem; margin: 1rem 0; min-inline-size: 0; }
+legend, label { font-weight: 700; }
+label { display: block; margin-bottom: .25rem; }
+input:not([type=radio]), textarea { width: 100%; min-width: 0; max-width: 100%; padding: .7rem; border: 1px solid #777f8b; border-radius: 6px; font: inherit; margin-bottom: .75rem; color: var(--ink); background: white; }
+textarea { resize: vertical; }
+.radio { display: flex; gap: .5rem; align-items: center; font-weight: 400; margin-bottom: .4rem; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 90px),1fr)); gap: .75rem; }
+.notice { padding: .85rem; border-left: 4px solid var(--accent); background: #e8e9ff; }
+[role=alert]:not(:empty) { color: #9b1c1c; font-weight: 700; }
+.site-footer { background: #292b34; color: #fff; }
+.footer-inner { padding-block: 1.5rem; display: grid; gap: .5rem; }
+.site-footer a { color: #fff; }
+.site-footer p { margin: 0; }
+@media (max-width: 640px) {
+  .header-inner { align-items: flex-start; }
+  .site-header nav { width: 100%; }
+  .nav-list { gap: .35rem .8rem; }
+  .brand img { width: 52px; height: 52px; flex-basis: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
